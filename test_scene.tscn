@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://44fnlh3i8uhx"]
+
+[ext_resource type="PackedScene" uid="uid://d16db6nwddcsu" path="res://ice_cube.tscn" id="1_uhqqe"]
+[ext_resource type="PackedScene" uid="uid://b571egist4hd0" path="res://crate.tscn" id="2_ia1lp"]
+[ext_resource type="PackedScene" uid="uid://x2d0lsna8vtx" path="res://mullet2.tscn" id="3_sasra"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uhqqe"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ia1lp"]
+sky_material = SubResource("ProceduralSkyMaterial_uhqqe")
+
+[sub_resource type="Environment" id="Environment_sasra"]
+background_mode = 2
+sky = SubResource("Sky_ia1lp")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6adnx"]
+albedo_color = Color(0.054906733, 0.19908476, 0, 1)
+
+[node name="Node3D" type="Node3D" unique_id=468205622]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=981791147]
+environment = SubResource("Environment_sasra")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=842023812]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=627693272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.9863615, 0)
+use_collision = true
+size = Vector3(100, 8, 100)
+material = SubResource("StandardMaterial3D_6adnx")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=704844425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5742464, 0)
+fov = 50.0
+
+[node name="IceCube" parent="." unique_id=1730374041 instance=ExtResource("1_uhqqe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23584938, 1.54443, -2.2207413)
+
+[node name="IceCube2" parent="." unique_id=1575846905 instance=ExtResource("1_uhqqe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19042179, 1.4778997, -1.8416245)
+
+[node name="IceCube3" parent="." unique_id=611823078 instance=ExtResource("1_uhqqe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.061329126, 1.5075885, -2.1457427)
+
+[node name="IceCube4" parent="." unique_id=801013447 instance=ExtResource("1_uhqqe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46453565, 1.5568144, -1.6773677)
+
+[node name="IceCube5" parent="." unique_id=226583674 instance=ExtResource("1_uhqqe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12034434, 1.5327702, -2.019053)
+
+[node name="Crate" parent="." unique_id=1656758412 instance=ExtResource("2_ia1lp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.047607, -1.9717375)
+
+[node name="RigidBody3D" parent="." unique_id=1359440329 instance=ExtResource("3_sasra")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1, -1)
+gravity_scale = 1.0
