@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cuywosfdnr43i"]
+
+[ext_resource type="Script" path="res://scripts/mullet_ragdoll.gd" id="1_ragdoll"]
+[ext_resource type="PackedScene" uid="uid://dxhw4fsdpiqot" path="res://mullet.tscn" id="2_model"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fish"]
+friction = 0.4
+bounce = 0.05
+
+[node name="MulletRagdoll" type="Node3D"]
+script = ExtResource("1_ragdoll")
+physics_material = SubResource("PhysicsMaterial_fish")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)

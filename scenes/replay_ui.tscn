@@ -1,0 +1,295 @@
+[gd_scene format=3 uid="uid://cdwoj2e1h444e"]
+
+[ext_resource type="Script" path="res://scripts/replay_ui.gd" id="1_ui"]
+[ext_resource type="Script" path="res://scripts/transport_button.gd" id="2_transport"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.06, 0.08, 0.11, 0.82)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="Theme" id="Theme_ui"]
+default_font_size = 15
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="UI" type="CanvasLayer"]
+script = ExtResource("1_ui")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("Theme_ui")
+
+[node name="Info" type="PanelContainer" parent="Root"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 300.0
+offset_bottom = 150.0
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="Root/Info"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Root/Info/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Mullet Time"
+
+[node name="Help" type="Label" parent="Root/Info/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.82, 0.88, 1)
+theme_override_font_sizes/font_size = 13
+text = "Drag: orbit   ·   Wheel: zoom
+Click: blast at the cursor
+Space: play / pause   ·   Left / Right: step
+Home / End: jump   ·   Enter: resume   ·   R: reset"
+
+[node name="Side" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -316.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 120.0
+grow_horizontal = 0
+
+[node name="VBox" type="VBoxContainer" parent="Root/Side"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Status" type="Label" parent="Root/Side/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "READY"
+
+[node name="StrengthRow" type="HBoxContainer" parent="Root/Side/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Root/Side/VBox/StrengthRow"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "Blast"
+
+[node name="Strength" type="HSlider" parent="Root/Side/VBox/StrengthRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+focus_mode = 0
+min_value = 1.0
+max_value = 12.0
+step = 0.1
+value = 4.0
+
+[node name="StrengthValue" type="Label" parent="Root/Side/VBox/StrengthRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+text = "4.0 m/s"
+horizontal_alignment = 2
+
+[node name="RadiusRow" type="HBoxContainer" parent="Root/Side/VBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Root/Side/VBox/RadiusRow"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "Radius"
+
+[node name="Radius" type="HSlider" parent="Root/Side/VBox/RadiusRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+focus_mode = 0
+min_value = 0.1
+max_value = 0.8
+step = 0.01
+value = 0.35
+
+[node name="RadiusValue" type="Label" parent="Root/Side/VBox/RadiusRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+text = "0.35 m"
+horizontal_alignment = 2
+
+[node name="Stats" type="Label" parent="Root/Side/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.72, 0.76, 1)
+theme_override_font_sizes/font_size = 13
+text = "0 bodies"
+
+[node name="Settling" type="Label" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -20.0
+offset_right = 200.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "Packing the crate..."
+horizontal_alignment = 1
+
+[node name="Transport" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -104.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBox" type="VBoxContainer" parent="Root/Transport"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TimelineRow" type="HBoxContainer" parent="Root/Transport/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Timeline" type="HSlider" parent="Root/Transport/VBox/TimelineRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+focus_mode = 0
+max_value = 1.0
+step = 0.0
+
+[node name="Time" type="Label" parent="Root/Transport/VBox/TimelineRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = " 0.00 /  0.00 s"
+horizontal_alignment = 2
+
+[node name="ButtonRow" type="HBoxContainer" parent="Root/Transport/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Start" type="Button" parent="Root/Transport/VBox/ButtonRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 34)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Jump to start (Home)"
+script = ExtResource("2_transport")
+glyph = 0
+
+[node name="StepBack" type="Button" parent="Root/Transport/VBox/ButtonRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 34)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Step back one tick (Left)"
+script = ExtResource("2_transport")
+glyph = 1
+
+[node name="Reverse" type="Button" parent="Root/Transport/VBox/ButtonRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 34)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Play in reverse"
+script = ExtResource("2_transport")
+glyph = 2
+
+[node name="Play" type="Button" parent="Root/Transport/VBox/ButtonRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 34)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Play / pause (Space)"
+script = ExtResource("2_transport")
+glyph = 3
+
+[node name="StepForward" type="Button" parent="Root/Transport/VBox/ButtonRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 34)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Step forward one tick (Right)"
+script = ExtResource("2_transport")
+glyph = 5
+
+[node name="End" type="Button" parent="Root/Transport/VBox/ButtonRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 34)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Jump to end (End)"
+script = ExtResource("2_transport")
+glyph = 6
+
+[node name="Separator" type="VSeparator" parent="Root/Transport/VBox/ButtonRow"]
+layout_mode = 2
+
+[node name="SpeedLabel" type="Label" parent="Root/Transport/VBox/ButtonRow"]
+layout_mode = 2
+text = "Speed"
+
+[node name="Speed" type="OptionButton" parent="Root/Transport/VBox/ButtonRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 0)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Replay speed"
+
+[node name="Loop" type="CheckBox" parent="Root/Transport/VBox/ButtonRow"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Loop the replay"
+text = "Loop"
+
+[node name="Spacer" type="Control" parent="Root/Transport/VBox/ButtonRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Resume" type="Button" parent="Root/Transport/VBox/ButtonRow"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Discard everything after the playhead and continue simulating from here (Enter).
+Clicking the scene during a replay does the same and adds a blast."
+text = "Resume from here"
+
+[node name="Reset" type="Button" parent="Root/Transport/VBox/ButtonRow"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Back to the packed crate and clear the recording (R)"
+text = "Reset"

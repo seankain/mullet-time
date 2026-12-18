@@ -11,9 +11,16 @@ config_version=5
 [application]
 
 config/name="mullet-time"
-run/main_scene="uid://44fnlh3i8uhx"
-config/features=PackedStringArray("4.6", "Mobile")
+config/description="A crate of mullet on ice. Click to blast it, then rewind and replay."
+run/main_scene="uid://bfigxa1l0rmuq"
+config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/aspect="expand"
 
 [dotnet]
 
@@ -22,9 +29,13 @@ project/assembly_name="mullet-time"
 [physics]
 
 3d/physics_engine="Jolt Physics"
-3d/solver/solver_iterations=24
+jolt_physics_3d/simulation/penetration_slop=0.005
+jolt_physics_3d/simulation/speculative_contact_distance=0.01
 
 [rendering]
 
 rendering_device/driver.windows="d3d12"
-renderer/rendering_method="mobile"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+anti_aliasing/quality/msaa_3d=1

@@ -21,6 +21,13 @@ uniform float bubble_intensity : hint_range(0.0, 1.0) = 0.3;
 uniform float fresnel_power : hint_range(0.5, 8.0) = 3.0;
 uniform float fresnel_opacity_min : hint_range(0.0, 1.0) = 0.4;
 
+// Object-space position, so the internal detail moves with the cube.
+varying vec3 obj_pos;
+
+void vertex() {
+    obj_pos = VERTEX;
+}
+
 // --- Noise helpers ---
 vec3 hash3(vec3 p) {
     p = vec3(dot(p, vec3(127.1, 311.7, 74.7)),
@@ -70,8 +77,6 @@ float voronoi(vec3 p) {
 }
 
 void fragment() {
-    vec3 obj_pos = (inverse(MODEL_MATRIX) * vec4(VERTEX, 1.0)).xyz;
-
     // Internal cracks (FBM noise)
     float cracks = fbm(obj_pos * crack_scale, 4);
     cracks = smoothstep(0.0, 0.35, abs(cracks)) * crack_intensity;
