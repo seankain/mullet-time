@@ -103,9 +103,10 @@ import/blender/enabled=false
 ## Continuous integration
 
 `.github/workflows/web.yml` imports the project, runs the tests, exports the web build,
-and uploads it as an artifact on every push and pull request. Pushes to `main` also
-deploy the build to GitHub Pages, once the repository's Pages source is set to
-**GitHub Actions** (Settings → Pages). Until then the deploy job is skipped with a notice.
+and uploads it as an artifact on every push and pull request. Pushes to `main` and manual
+runs on `main` (Actions → Test and export → Run workflow) also deploy the build to GitHub
+Pages, once the repository's Pages source is set to **GitHub Actions** (Settings → Pages).
+Until then the deploy job is skipped with a notice.
 
 ## Layout
 
