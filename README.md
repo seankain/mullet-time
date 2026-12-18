@@ -4,6 +4,11 @@ A Godot 4.6 physics experiment for the web. The scene is a wooden crate packed w
 mullet on ice. Click inside it to set off a blast, then rewind, replay, or resume the
 simulation from any recorded tick.
 
+**Play in the browser:** <https://seankain.github.io/mullet-time/>
+
+The web build is deployed from `main` by the CI workflow (see
+[Continuous integration](#continuous-integration)). It runs in browsers with WebGL 2.
+
 ## Controls
 
 | Input | Action |
