@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://bfigxa1l0rmuq"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://b571egist4hd0" path="res://crate.tscn" id="2_crate"]
+[ext_resource type="Script" path="res://scripts/crate_contents.gd" id="3_contents"]
+[ext_resource type="PackedScene" uid="uid://cuywosfdnr43i" path="res://scenes/mullet_ragdoll.tscn" id="4_fish"]
+[ext_resource type="PackedScene" uid="uid://d16db6nwddcsu" path="res://ice_cube.tscn" id="5_ice"]
+[ext_resource type="Script" path="res://scripts/orbit_camera.gd" id="6_camera"]
+[ext_resource type="Script" path="res://scripts/blast_fx.gd" id="7_fx"]
+[ext_resource type="PackedScene" uid="uid://cdwoj2e1h444e" path="res://scenes/replay_ui.tscn" id="8_ui"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.32, 0.47, 0.66, 1)
+sky_horizon_color = Color(0.66, 0.69, 0.72, 1)
+ground_bottom_color = Color(0.16, 0.17, 0.19, 1)
+ground_horizon_color = Color(0.66, 0.69, 0.72, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+ambient_light_color = Color(0.5, 0.5, 0.5, 1)
+ambient_light_sky_contribution = 0.6
+ambient_light_energy = 0.9
+reflected_light_source = 2
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ground"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ground"]
+friction = 0.7
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ground"]
+frequency = 0.09
+fractal_octaves = 5
+
+[sub_resource type="Gradient" id="Gradient_ground"]
+colors = PackedColorArray(0.8, 0.8, 0.8, 1, 1, 1, 1, 1)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ground"]
+width = 256
+height = 256
+seamless = true
+color_ramp = SubResource("Gradient_ground")
+noise = SubResource("FastNoiseLite_ground")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+albedo_color = Color(0.42, 0.405, 0.385, 1)
+albedo_texture = SubResource("NoiseTexture2D_ground")
+roughness = 0.9
+uv1_scale = Vector3(8, 8, 8)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+material = SubResource("StandardMaterial3D_ground")
+size = Vector2(30, 30)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.766044, -0.413176, 0.492404, 0, 0.766044, 0.642788, -0.642788, -0.492404, 0.586824, 0, 3, 0)
+light_energy = 1.2
+shadow_enabled = true
+shadow_bias = 0.02
+shadow_normal_bias = 1.0
+directional_shadow_max_distance = 8.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_ground")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("WorldBoundaryShape3D_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("PlaneMesh_ground")
+
+[node name="Crate" parent="." instance=ExtResource("2_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2725, 0)
+
+[node name="Contents" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+script = ExtResource("3_contents")
+fish_scene = ExtResource("4_fish")
+ice_scene = ExtResource("5_ice")
+
+[node name="CameraRig" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+script = ExtResource("6_camera")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.6)
+current = true
+fov = 50.0
+near = 0.02
+far = 100.0
+
+[node name="BlastFx" type="Node3D" parent="."]
+script = ExtResource("7_fx")
+
+[node name="UI" parent="." instance=ExtResource("8_ui")]

@@ -2,44 +2,42 @@
 
 [ext_resource type="ArrayMesh" uid="uid://bhb3spne75i77" path="res://crate_2_Crate.res" id="1_uep05"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_uep05"]
-size = Vector3(0.9145508, 0.066848755, 0.67022705)
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wood"]
+friction = 0.6
+bounce = 0.05
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_mo0jf"]
-size = Vector3(1, 0.5494385, 0.014953613)
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(1, 0.025, 0.712)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_ggnq6"]
-size = Vector3(1, 0.53564453, 0.034332275)
+[sub_resource type="BoxShape3D" id="BoxShape3D_side"]
+size = Vector3(1, 0.545, 0.025)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_44j4e"]
-size = Vector3(0.07757568, 0.51049805, 0.7086792)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_c7plm"]
-size = Vector3(0.049316406, 0.5422363, 0.7021179)
+[sub_resource type="BoxShape3D" id="BoxShape3D_end"]
+size = Vector3(0.05, 0.545, 0.662)
 
 [node name="Crate" type="RigidBody3D" unique_id=1656758412]
-mass = 3.0
-continuous_cd = true
+mass = 5.0
+physics_material_override = SubResource("PhysicsMaterial_wood")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1947631969]
 mesh = ExtResource("1_uep05")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1985241012]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0017089844, -0.24048615, 0.025054932)
-shape = SubResource("BoxShape3D_uep05")
+[node name="Floor" type="CollisionShape3D" parent="." unique_id=1985241012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.26, 0)
+shape = SubResource("BoxShape3D_floor")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1674754519]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0022583008, -0.32452393)
-shape = SubResource("BoxShape3D_mo0jf")
+[node name="SideBack" type="CollisionShape3D" parent="." unique_id=1674754519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3435)
+shape = SubResource("BoxShape3D_side")
 
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=1524691865]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018798828, 0.34397888)
-shape = SubResource("BoxShape3D_ggnq6")
+[node name="SideFront" type="CollisionShape3D" parent="." unique_id=1524691865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.3435)
+shape = SubResource("BoxShape3D_side")
 
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="." unique_id=291001710]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46121216, 0.022827148, -0.0014343262)
-shape = SubResource("BoxShape3D_44j4e")
+[node name="EndRight" type="CollisionShape3D" parent="." unique_id=291001710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.475, 0, 0)
+shape = SubResource("BoxShape3D_end")
 
-[node name="CollisionShape3D5" type="CollisionShape3D" parent="." unique_id=1047831433]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47629336, 0.0040283203, 0.0013580322)
-shape = SubResource("BoxShape3D_c7plm")
+[node name="EndLeft" type="CollisionShape3D" parent="." unique_id=1047831433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.475, 0, 0)
+shape = SubResource("BoxShape3D_end")
